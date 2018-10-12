@@ -7,10 +7,16 @@ sudo apt-get update
 sudo apt-get install default-jdk
 sudo update-alternatives --config java
 ```
-En el menú que se muestra elegés el que recién instalaste. Copiate el path dónde dice que se instaló y seguí así:
+En el menú que se muestra elegís el que recién instalaste. Copiate el path dónde dice que se instaló y seguí así:
 ```
 sudo vim /etc/environment
+```
+Al final del archivo agrega la siguiente línea:
+```
 JAVA_HOME="la_ruta_que_copiaste"
+```
+Guardá (dale, no es tan díficil). Y tirá los siguientes comandos:
+```
 source /etc/environment
 echo $JAVA_HOME
 ```
@@ -20,7 +26,7 @@ Si no usás ubuntu probablemente tengas alguna idea de lo que estás haciendo, a
 
 ## Con un virtualenv
 ```
-mkdir spark && cs spark
+mkdir pyspark && cd  "$_"
 virtualenv -p python3 venv
 source venv/bin/activate
 pip install jupyter pyspark
@@ -40,10 +46,9 @@ eval "echo \"$(cat kernel.json)\"" > kernel.json
 ```
 Y para probarlo:
 ```
-cd carpeta_para ejercicios
 jupyter lab
 ```
-Y en el navegador se te va a abrir *jupyter lab*, proba el notebook pyspark con un código sencillo como:
+Y en el navegador se te va a abrir *jupyter lab*, proba de levantar un notebook con el kernel pySpark, con un código sencillo como:
 ```
 sc.parallelize(range(10)).map(lambda x: x*2).collect()
 ```
@@ -53,6 +58,8 @@ Y fijate que no pinche.
 ¯\\_(ツ)_/¯
 
 ## Con docker
+Vas a necesitar docker instalado, obviamente. Cómo instalarlo se escapa del alcance de ésta guía actualmente.
+
 
 ## Con conda
 
