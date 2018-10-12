@@ -1,4 +1,4 @@
-# Guía de instalación
+# Guía de instalación [WIP]
 
 ## Antes de comenzar
 Antes de comenzar, fíjate que necesitas el JDK instalado. Si usás ubuntu:
