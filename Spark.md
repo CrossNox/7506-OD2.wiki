@@ -57,9 +57,17 @@ Y fijate que no pinche.
 ### ¿Y si pincha?
 ¯\\_(ツ)_/¯
 
-## Con docker
+## Con docker [TESTEADO]
 Vas a necesitar docker instalado, obviamente. Cómo instalarlo se escapa del alcance de ésta guía actualmente.
 
+```
+mkdir pyspark-docker && cd $_
+wget https://gist.githubusercontent.com/CrossNox/2f59051473e2dacc067c710a5730d2dd/raw/02352ee6d246df44222a1f91dc8bea2eef36699b/Dockerfile
+wget https://gist.github.com/CrossNox/4a52b22f77efc0d43c43e4c998b6bef2/archive/1ec6d34bead6959f7b755c7486ab4cc7f0692029.zip && unzip -j *.zip -d pyspark && rm *.zip
+docker build -t pyspark .
+docker run -p 127.0.0.1:8888:8888 pyspark
+```
+Y luego pueden acceder desde un navegador en `localhost:8888`
 
 ## Con conda
 
