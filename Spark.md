@@ -42,7 +42,7 @@ Vas a ver donde se guardan los kernels. Vas a crear tu propio kernel de pyspark.
 mkdir $( dirname $( jupyter-kernelspec list | tail -n1 | sed 's/[^\/]*//' ) | awk '{print $1"/pyspark"}' ) && cd "$_"
 wget https://gist.github.com/CrossNox/b473f7a8eed1bbefdb6bc35e86442b55/archive/0f190aaa3a06cd4ac3cfe0d2ea09437dd9b0407d.zip
 unzip -j *.zip && rm *.zip
-eval "echo \"$(cat kernel.json)\"" > kernel.json
+eval "echo \"$(cat kernel.json)\"" | tr "'" '"' > kernel.json
 ```
 Y para probarlo:
 ```
