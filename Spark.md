@@ -24,25 +24,16 @@ Al imprimir la variable de entorno en el último paso deberías ver lo mismo que
 
 Si no usás ubuntu probablemente tengas alguna idea de lo que estás haciendo, así que sabrás instalarlo por tu cuenta :P
 
-## Con un virtualenv
+## Con un virtualenv [WIP - puede fallar]
 ```
 mkdir pyspark && cd  "$_"
 virtualenv -p python3 venv
 source venv/bin/activate
-pip install jupyter pyspark
-jupyter lab
-```
-Ejecutando 
-```
-jupyter-kernelspec list
-```
-Vas a ver donde se guardan los kernels. Vas a crear tu propio kernel de pyspark. ¿Cómo? Tira este choclo:
-
-```
+pip install jupyterlab pyspark
 mkdir $( dirname $( jupyter-kernelspec list | tail -n1 | sed 's/[^\/]*//' ) | awk '{print $1"/pyspark"}' ) && cd "$_"
 wget https://gist.github.com/CrossNox/b473f7a8eed1bbefdb6bc35e86442b55/archive/b1bc653f4f4920b60a0bbfaf861805205a611a95.zip
 unzip -j *.zip && rm *.zip
-eval "echo \"$(cat kernel.json)\"" | tr "'" '"' > kernel.json
+eval "echo \"$(cat kernel.json)\"" | tr "'" '"' > kernel2.json && rm kernel.json && mv kernel2.json kernel.json
 ```
 Y para probarlo:
 ```
