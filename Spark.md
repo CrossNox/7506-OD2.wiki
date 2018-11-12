@@ -48,7 +48,8 @@ Y fijate que no pinche.
 ### ¿Y si pincha?
 ¯\\_(ツ)_/¯
 
-## Con docker [TESTEADO]
+## Con docker
+### Testeado en Fedora 28 y macOS High Sierra
 Vas a necesitar docker instalado, obviamente. Cómo instalarlo se escapa del alcance de ésta guía actualmente.
 
 ```
