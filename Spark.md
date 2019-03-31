@@ -26,7 +26,7 @@ Si no usás ubuntu probablemente tengas alguna idea de lo que estás haciendo, a
 
 ## Con un virtualenv [WIP - puede fallar]
 ```
-mkdir pyspark && cd  "$_"
+mkdir ~/.pyspark && cd  "$_"
 virtualenv -p python3 venv
 source venv/bin/activate
 pip install jupyterlab pyspark
