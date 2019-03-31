@@ -24,14 +24,14 @@ Al imprimir la variable de entorno en el último paso deberías ver lo mismo que
 
 Si no usás ubuntu probablemente tengas alguna idea de lo que estás haciendo, así que sabrás instalarlo por tu cuenta :P
 
-## Con un virtualenv [WIP - puede fallar]
+## Con un virtualenv
 ```
 mkdir ~/.pyspark && cd  "$_"
 virtualenv -p python3 venv
 source venv/bin/activate
 pip install jupyterlab pyspark
 mkdir $( dirname $( jupyter-kernelspec list | tail -n1 | sed 's/[^\/]*//' ) | awk '{print $1"/pyspark"}' ); cd "$_"
-wget https://gist.github.com/CrossNox/b473f7a8eed1bbefdb6bc35e86442b55/archive/9792452a6e7ced317baf067b6216dcf7bdae0461.zip
+wget https://gist.github.com/CrossNox/b473f7a8eed1bbefdb6bc35e86442b55/archive/0ab666460d235d3bb4ea2619e46ec056d003a777.zip
 unzip -j *.zip && rm *.zip
 eval "echo \"$(cat kernel.json)\"" | tr "'" '"' > kernel2.json && rm kernel.json && mv kernel2.json kernel.json
 ```
